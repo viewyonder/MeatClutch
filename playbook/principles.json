@@ -1,0 +1,11 @@
+{
+  "P01": "Understandability",
+  "P02": "Naming and data",
+  "P03": "Architecture",
+  "P04": "The cost of abstraction",
+  "P05": "Trust, effects and failures",
+  "P06": "Behavioural tests",
+  "P07": "Living documentation",
+  "P08": "Automated verification",
+  "P09": "Shared knowledge"
+}

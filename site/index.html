@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>MeatClutch — Develop software with understanding</title>
+    <meta
+      name="description"
+      content="Explore 26 engineering decisions with practical examples and ways to challenge the evidence."
+    />
+    <meta name="theme-color" content="#110d28" />
+    <link rel="icon" href="favicon.ico" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="search.js" defer></script>
+    <script src="play.js" defer></script>
+  </head>
+  <body id="top">
+    <header>
+      <div class="wrap">
+        <a class="logo" href="#top"><img src="favicon-64x64.png" alt="" />MEATCLUTCH</a>
+        <nav>
+          <a href="#about">Playbook</a><a href="#use">Use MeatClutch</a><a href="#play">Try a round</a>
+          <button id="sound" aria-label="Sound" aria-pressed="false">
+            <svg
+              width="22"
+              height="20"
+              viewBox="0 0 22 20"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M0 7h4V5h2V3h2V1h3v18H8v-2H6v-2H4v-2H0z" />
+              <path
+                class="mute"
+                d="M14 6h2v2h3V6h2v2h-2v4h2v2h-2v-2h-3v2h-2v-2h2V8h-2z"
+              />
+              <path
+                class="loud"
+                d="M14 6h2v8h-2zM17 3h2v2h2v10h-2v2h-2v-2h2V5h-2z"
+              /></svg
+            >Sound <span>off</span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="city"></div>
+        <div class="floor"></div>
+        <div class="wrap scene">
+          <div class="intro">
+            <div class="tag"><i></i> Free engineering playbook</div>
+            <h1>Develop software<br>with understanding.</h1>
+            <p>Collaborate with AI or delegate to it. Your choice.<br>
+              Retain the understanding. <span>Own the decisions.</span></p>
+            <div class="starts" role="group" aria-label="What are you working on?">
+              <!--STARTS-->
+            </div>
+          </div>
+          <div class="team">
+            <img
+              src="meatclutch-hero.webp"
+              fetchpriority="high"
+              width="1536"
+              height="1024"
+              alt="The MeatClutch mascot and a rocket-powered robot working the same lever."
+            />
+          </div>
+        </div>
+      </section>
+      <!--PATHS-->
+      <section id="about" class="wrap block">
+        <div class="tag">Engineering playbook</div>
+        <h2>Explore the playbook</h2>
+        <p>At Viewyonder we build software we can explain, maintain and support. We’re sharing our engineering playbook freely so you can use it on your own terms. Read it here without an account or installation.</p>
+        <p>Explore <a class="text-link" href="principles.html">nine principles</a> through 26 questions. Choose how far to go with each decision.</p>
+        <div class="example">
+          <h3>What if I retry a payment after a timeout?</h3>
+          <a href="err-01.html#tell-me"><strong>Tell me</strong> Why a lost reply leaves the outcome uncertain.</a>
+          <a href="err-01.html#show-me"><strong>Show me</strong> Follow one purchase through a failed connection.</a>
+          <a href="err-01.html#convince-me"><strong>Convince me</strong> What evidence would make a retry safe?</a>
+        </div>
+        <p>Change an assumption. Challenge the advice. Decide what fits your project.</p>
+        <div class="filters" hidden>
+          <label>Search the playbook<input type="search" id="search" placeholder="Try refund, dependency or SIMP-01"></label>
+          <label>Principle<select id="principle"><option value="">All principles</option><!--OPTIONS--></select></label>
+        </div>
+        <p id="count" role="status">26 questions</p>
+        <div class="depths" id="questions"><!--QUESTIONS--></div>
+      </section>
+      <section id="use" class="wrap block">
+        <div class="tag">Viewyonder · <!--EDITION--></div>
+        <h2>Make it yours</h2>
+        <p>Read offline or keep a personal reference library. Choose the rules your project follows, edit them, switch them off or restore an earlier version. Your agreement lives in your repository.</p>
+        <p>With the optional Codex skill, ask for a walkthrough, work through alternatives together or delegate a change and review the evidence. Exploring a rule leaves your project unchanged.</p>
+        <p>Other tools can read the same edition through the API or the read-only MCP server.</p>
+        <!--DOWNLOADS-->
+        <h3>Read offline</h3>
+        <p>This is an unsigned development build. The <a class="text-link" href="playbook.zip" download>draft playbook ZIP</a> includes the full Markdown collection, the question index and licence notices. Official signed downloads are pending.</p>
+        <!--END-DOWNLOADS-->
+      </section>
+      <section id="play" class="wrap block">
+        <div class="tag">Bonus round · Refunds</div>
+        <h2>Would you ship it?</h2>
+        <div class="game">
+          <p>
+            <strong>Your rule</strong> Players get a full refund up to and
+            including day 14.
+          </p>
+          <p><strong>AI</strong> “Cleaned up refunds. All tests passed!”</p>
+          <pre><del>− daysPlayed &lt;= 14</del>
+<ins>+ daysPlayed &lt; 14</ins></pre>
+          <p>The tests covered day 1 and day 15. Nobody tried day 14.</p>
+          <div class="choices">
+            <button data-action="ship">Ship it</button
+            ><button data-action="test">Try day 14</button>
+          </div>
+          <div id="result" role="status"></div>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <img src="favicon-64x64.png" alt="" />MeatClutch by Viewyonder<a href="#top"
+        >Back to top ↑</a
+      >
+    </footer>
+  </body>
+</html>

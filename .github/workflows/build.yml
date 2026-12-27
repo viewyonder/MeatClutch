@@ -1,0 +1,98 @@
+name: Build and attest reviewed release assets
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.repository == 'viewyonder/MeatClutch' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.13.1'
+      - run: python3 -B tools/test_package.py
+      - run: python3 -B tools/test_guidance.py
+      - run: python3 -B tools/test_distribution.py
+      - run: python3 -B tools/package.py --revision "$GITHUB_SHA"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: downloads
+          path: dist/
+          if-no-files-found: error
+
+  attest:
+    needs: build
+    environment: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: downloads
+          path: dist
+      - run: cd dist && sha256sum --strict --check SHA256SUMS
+      - id: provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: 'dist/*'
+          create-storage-record: false
+      - id: playbook
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/meatclutch-playbook-v0.1.0.zip
+          sbom-path: dist/meatclutch-playbook-v0.1.0.cdx.json
+          create-storage-record: false
+      - id: skill
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/meatclutch-skill-v0.1.0.zip
+          sbom-path: dist/meatclutch-skill-v0.1.0.cdx.json
+          create-storage-record: false
+      - id: manager
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/meatclutch-manager-v0.1.0.zip
+          sbom-path: dist/meatclutch-manager-v0.1.0.cdx.json
+          create-storage-record: false
+      - id: mcp
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/meatclutch-mcp-v0.1.0.zip
+          sbom-path: dist/meatclutch-mcp-v0.1.0.cdx.json
+          create-storage-record: false
+      - id: installer
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: dist/meatclutch-installer-v0.1.0.tgz
+          sbom-path: dist/meatclutch-installer-v0.1.0.cdx.json
+          create-storage-record: false
+      - name: Collect verification bundles
+        env:
+          BUILD: ${{ steps.provenance.outputs.bundle-path }}
+          PLAYBOOK: ${{ steps.playbook.outputs.bundle-path }}
+          MANAGER: ${{ steps.manager.outputs.bundle-path }}
+          MCP: ${{ steps.mcp.outputs.bundle-path }}
+          INSTALLER: ${{ steps.installer.outputs.bundle-path }}
+          SKILL: ${{ steps.skill.outputs.bundle-path }}
+        run: |
+          mkdir evidence
+          cp "$BUILD" evidence/build.jsonl
+          cp "$PLAYBOOK" evidence/playbook-sbom.jsonl
+          cp "$MANAGER" evidence/manager-sbom.jsonl
+          cp "$MCP" evidence/mcp-sbom.jsonl
+          cp "$INSTALLER" evidence/installer-sbom.jsonl
+          cp "$SKILL" evidence/skill-sbom.jsonl
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: evidence
+          path: evidence/
+          if-no-files-found: error

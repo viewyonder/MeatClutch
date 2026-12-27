@@ -1,0 +1,41 @@
+name: Stage a reviewed installer for separate npm approval
+on:
+  workflow_dispatch:
+    inputs:
+      sha256:
+        description: Independently reviewed installer SHA-256
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  stage:
+    if: github.repository == 'viewyonder/MeatClutch' && github.ref == 'refs/heads/main'
+    environment: npm-stage
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '26.13.0'
+          package-manager-cache: false
+      - name: Verify exact release bytes and stage only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED: ${{ inputs.sha256 }}
+        run: |
+          set -eu
+          [[ "$EXPECTED" =~ ^[0-9a-f]{64}$ ]]
+          file=meatclutch-installer-v0.1.0.tgz
+          repo=viewyonder/MeatClutch
+          tag=v0.1.0
+          test "$(gh api "repos/$repo/commits/$tag" --jq .sha)" = "$GITHUB_SHA"
+          gh release verify "$tag" --repo "$repo"
+          gh release download "$tag" --repo "$repo" --pattern "$file"
+          gh release verify-asset "$tag" "$file" --repo "$repo"
+          echo "$EXPECTED  $file" | sha256sum --check --strict
+          npm stage publish "./$file" --access public --provenance
