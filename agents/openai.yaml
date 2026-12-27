@@ -1,0 +1,6 @@
+interface:
+  display_name: "MeatClutch"
+  short_description: "Question a design and examine the evidence"
+  default_prompt: "Use $meatclutch to trace a decision and show what would change your recommendation."
+policy:
+  allow_implicit_invocation: false

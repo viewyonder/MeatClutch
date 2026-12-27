@@ -1,0 +1,10 @@
+{
+  "name": "@viewyonder/meatclutch",
+  "version": "0.1.0",
+  "description": "Verify and install an exact MeatClutch release from a local bundle",
+  "license": "MIT",
+  "repository": {"type": "git", "url": "git+https://github.com/viewyonder/MeatClutch.git"},
+  "bin": {"meatclutch": "bin/meatclutch.cjs"},
+  "engines": {"node": ">=22"},
+  "os": ["darwin", "linux"]
+}
