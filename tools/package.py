@@ -8,6 +8,7 @@ import tarfile
 import json
 from pathlib import Path
 import re
+import uuid
 import zipfile
 
 from catalogue import VERSION, generated
@@ -67,7 +68,7 @@ def inventory(kind, archive, contents):
                 software = kind != "playbook"
                 entry["licenses"] = [{"license": {"id": "MIT" if software else "CC-BY-4.0"}}]
         components.append(entry)
-    return {
+    bom = {
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
         "metadata": {"component": {
             "type": "application" if kind != "playbook" else "data",
@@ -78,6 +79,10 @@ def inventory(kind, archive, contents):
         }},
         "components": components,
     }
+    # Identify the same inventory identically across independent rebuilds.
+    canonical = json.dumps(bom, sort_keys=True, separators=(",", ":"))
+    bom["serialNumber"] = uuid.uuid5(uuid.NAMESPACE_URL, "https://meatclutch.com/sbom/" + canonical).urn
+    return bom
 
 
 def installer(sources):

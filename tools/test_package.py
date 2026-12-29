@@ -6,6 +6,7 @@ import stat
 import tempfile
 import unittest
 from unittest.mock import patch
+import uuid
 import zipfile
 
 import package
@@ -26,6 +27,19 @@ class Downloads(unittest.TestCase):
             self.assertEqual(path.read_bytes(), (second / path.name).read_bytes())
         with self.assertRaises(FileExistsError):
             package.build(self.out, "UNPUBLISHED")
+
+    def test_github_cyclonedx_detection(self):
+        # GitHub's attest action requires all three fields, including serialNumber.
+        serials = set()
+        for filename in package.BOMS.values():
+            bom = json.loads((self.out / filename).read_bytes())
+            self.assertEqual(bom["bomFormat"], "CycloneDX")
+            self.assertEqual(bom["specVersion"], "1.6")
+            serial = bom["serialNumber"]
+            self.assertEqual(uuid.UUID(serial).urn, serial)
+            self.assertNotIn(serial, serials)
+            serials.add(serial)
+        self.assertEqual(len(serials), 5)
 
     def test_inventory_and_contents(self):
         checks = (self.out / "SHA256SUMS").read_text().splitlines()
