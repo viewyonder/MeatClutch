@@ -46,7 +46,7 @@ def history(site, versions):
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>History · MeatClutch</title>
 <link rel="stylesheet" href="style.css"></head><body><main class="wrap block rule">
-<a href="index.html">All questions</a><h1>Edition history</h1><p>{links}</p>
+<a href="index.html">All questions</a><a href="license.html">Licence and notices</a><h1>Edition history</h1><p>{links}</p>
 <p>Changes compare the exact Markdown. A difference alone cannot tell us the author's reason.</p>
 {''.join(pages)}</main></body></html>"""
 

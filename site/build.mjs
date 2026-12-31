@@ -20,6 +20,9 @@ const downloads = `<h3>Get MeatClutch v${version}</h3>
   <p>${published ? "Choose what you need. The standalone playbook works offline." : "Local rehearsal only. Downloads are unavailable."}</p>
   <p>${links.join(" · ")}</p>
   <p><a class="text-link" href="install.html">Installation and verification</a> · <a class="text-link" href="history.html">Edition history</a></p>`;
+const repository = "https://github.com/viewyonder/MeatClutch";
+const sourceUrl = published ? repository + "/tree/" + source : repository;
+const notices = `<p><a class="text-link" href="license.html">MeatClutch Source Available Licence 1.1</a> · <a class="text-link" href="${sourceUrl}">Project source</a></p>`;
 const api = "api/v1/" + version;
 const escape = value => Bun.escapeHTML(value);
 await mkdir(destination);
@@ -27,6 +30,7 @@ await cp(new URL("assets/", import.meta.url), destination, { recursive: true });
 await mkdir(join(destination, api, "rules"), { recursive: true });
 await writeFile(join(destination, api, "catalogue.json"), catalogue);
 await cp(join(edition, "LICENSES"), join(destination, "LICENSES"), { recursive: true });
+await cp(join(edition, "LICENSES"), join(destination, api, "LICENSES"), { recursive: true });
 const overview = await readFile(join(edition, "PRINCIPLES.md"), "utf8");
 const overviewHtml = Bun.markdown.html(overview)
   .replace(/href="rules\/([A-Z]+-\d{2})\.md"/g, (_, id) => `href="${id.toLowerCase()}.html"`)
@@ -40,7 +44,7 @@ for (const [name, title, content] of [
   await writeFile(join(destination, name + ".html"), `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${title} · MeatClutch</title><link rel="stylesheet" href="style.css"></head>
-<body><main class="wrap block rule"><a href="index.html#about">All questions</a>${content}</main></body></html>`);
+<body><main class="wrap block rule"><a href="index.html#about">All questions</a>${content}${notices}</main></body></html>`);
 }
 const questions = new Map();
 for (const rule of rules) {
@@ -70,6 +74,7 @@ for (const rule of rules) {
 <a class="download" href="${api}/${path}" download>Download ${id} Markdown · ${label} ${version}</a>
 ${mode === "draft" ? "" : `<p><a href="history.html#${id}">History for ${id}</a></p>`}
 ${article}
+${notices}
 </main></body></html>\n`);
 }
 const paths = [
@@ -115,9 +120,10 @@ if (mode !== "draft") {
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Install and verify · MeatClutch</title><link rel="stylesheet" href="style.css"></head>
 <body><main class="wrap block rule"><a href="index.html">Home</a><p>${label} ${version} · ${source}</p>
-${Bun.markdown.html(install)}</main></body></html>`);
+${Bun.markdown.html(install)}${notices}</main></body></html>`);
 }
 await writeFile(join(destination, "index.html"), template
+  .replace("<!--NOTICES-->", () => notices)
   .replace("<!--STARTS-->", () => starts.join("\n"))
   .replace("<!--PATHS-->", () => sections.join("\n"))
   .replace("<!--OPTIONS-->", () => options.join("\n"))

@@ -49,4 +49,4 @@ If there's only one path, one maintained suite may do. Revisit that assumption a
 
 ---
 
-Viewyonder · Edition 0.1.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for guidance · [MIT](../LICENSES/MIT.txt) for code examples.
+[MeatClutch](https://github.com/viewyonder/MeatClutch) · Viewyonder · Edition 0.1.0 · [MeatClutch Source Available Licence 1.1](../LICENSES/MeatClutch-1.1.txt).

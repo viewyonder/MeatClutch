@@ -88,8 +88,8 @@ def unpack(raw):
             names.add(name.casefold())
         manifest = z.read("playbook/catalogue.json")
         doc = catalogue(manifest)
-        fixed = {"README.md", "CHANGELOG.md", "LICENSE.md", "LICENSES/MIT.txt",
-                 "LICENSES/CC-BY-4.0.txt", "PRINCIPLES.md", "principles.json",
+        fixed = {"README.md", "CHANGELOG.md", "LICENSE.md",
+                 "LICENSES/MeatClutch-1.1.txt", "PRINCIPLES.md", "principles.json",
                  "catalogue.json", "QUESTIONS.md"}
         paths = fixed | {r["path"] for r in doc["rules"]}
         require(set(z.namelist()) == {"playbook/" + p for p in paths}, "Unexpected or missing archive members")

@@ -11,7 +11,7 @@ import tempfile
 from editions import ID, VERSION, HASH, decode, digest, directory, encode, markdown, match, regular, require
 
 INDEX = "index.json"
-NOTICES = {"README.md", "LICENSE.md", "LICENSES/MIT.txt", "LICENSES/CC-BY-4.0.txt"}
+NOTICES = {"README.md", "LICENSE.md", "LICENSES/MeatClutch-1.1.txt"}
 
 
 def diff(before, after, a, b):

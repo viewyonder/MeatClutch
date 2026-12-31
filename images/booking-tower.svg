@@ -1,0 +1,67 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="640" height="432" viewBox="0 0 640 432" role="img" aria-labelledby="title desc">
+  <title id="title">Booking review with MeatClutch in read-only mode</title>
+  <desc id="desc">The website and staff tool share one booking decision. In a broken copy, the age policy skips consent and two tests fail. The ghost tower proposes checking consent in that one place.</desc>
+  <defs>
+    <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1" fill="#ccd5e0"/>
+    </pattern>
+    <g id="floor" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M0 0h228v58H0z"/>
+      <path d="M228 0l22-13v58l-22 13z"/>
+      <path d="M232 8l14-8m-14 19 14-8m-14 19 14-8m-14 19 14-8" opacity=".4" stroke-dasharray="none"/>
+    </g>
+    <g id="structure">
+      <path d="M0 0l22-13h228L228 0z" stroke-width="2.5"/>
+      <use xlink:href="#floor"/>
+      <use xlink:href="#floor" y="58"/>
+      <path d="M114 0v58" stroke-width="2.5"/>
+      <use xlink:href="#floor" y="174"/>
+    </g>
+    <g id="labels" fill="#182649" font-size="23">
+      <text x="57" y="37">Web</text>
+      <text x="171" y="37">Staff</text>
+      <text x="114" y="95">Booking decision</text>
+    </g>
+  </defs>
+  <rect width="640" height="432" rx="18" fill="#f6f9fd"/>
+  <rect width="640" height="432" rx="18" fill="url(#grid)"/>
+  <g font-family="Arial, sans-serif" font-weight="bold" text-anchor="middle" fill="#182649" font-size="24">
+    <g transform="translate(22 84)">
+      <text x="114" y="-39">Broken copy</text>
+      <use xlink:href="#structure" fill="#e1ebfa" stroke="#253962"/>
+      <use xlink:href="#floor" y="116" fill="#ffd9c6" stroke="#a03918"/>
+      <use xlink:href="#labels"/>
+      <g fill="#902908">
+        <text x="114" y="140" font-size="19">AGE POLICY</text>
+        <text x="114" y="165">Consent skipped</text>
+        <text x="114" y="212">2 tests fail</text>
+      </g>
+    </g>
+    <g transform="translate(368 84)">
+      <text x="114" y="-39">Proposed fix</text>
+      <g stroke-dasharray="7 5">
+        <use xlink:href="#structure" fill="#f6f9fd" stroke="#6b819f"/>
+        <use xlink:href="#floor" y="116" fill="#c2f3ea" stroke="#047565"/>
+      </g>
+      <use xlink:href="#labels"/>
+      <g fill="#075d52">
+        <text x="114" y="140" font-size="19">AGE POLICY</text>
+        <text x="114" y="165">Check consent</text>
+      </g>
+      <text x="114" y="212">Rerun tests</text>
+    </g>
+    <path d="M287 223h62m-12-12 12 12-12 12" fill="none" stroke="#253962" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- The inspector stays outside both towers. -->
+    <g transform="translate(320 323)" stroke="#182649" stroke-width="4" stroke-linejoin="round">
+      <path d="M0-30l8-17"/><circle cx="8" cy="-48" r="7" fill="#ff4343"/>
+      <rect x="-40" y="-13" width="80" height="26" rx="7" fill="#536cf4"/>
+      <rect x="-32" y="-28" width="64" height="53" rx="12" fill="#ffecd0"/>
+      <rect x="-24" y="-19" width="48" height="35" rx="7"/>
+      <path d="M-17-2l6-7 6 7M5-2l6-7 6 7M-5 5h10" fill="none" stroke="#51f5ef"/>
+      <path d="M-43-1l11 19" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="-50" cy="-13" r="15" fill="#cff1ff"/>
+      <path d="M-58-12q0-8 8-8" fill="none" stroke="white"/>
+    </g>
+    <text x="320" y="393">MeatClutch · Read-only review</text>
+  </g>
+</svg>

@@ -1,5 +1,7 @@
 # Read the playbook over MCP
 
+MeatClutch Source Available Licence 1.1 · See `LICENSE.txt` in this package. [Project source](https://github.com/viewyonder/MeatClutch)
+
 Run the local server with Python 3.13. After verifying the release, supply the playbook ZIP and its SHA-256 from the authenticated list. Use the absolute paths in your MCP client's standard input/output configuration.
 
 ```sh

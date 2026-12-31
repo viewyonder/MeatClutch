@@ -1,0 +1,153 @@
+MeatClutch Source Available Licence 1.1
+
+Copyright (c) 2026 MeatClutch contributors
+Original author: Viewyonder
+Licensor and commercial licensing contact: Steve Chambers
+Project: https://github.com/viewyonder/MeatClutch
+
+1. Scope and grant
+
+"Materials" means the MeatClutch playbook, rules, explanations, examples,
+documentation, skill instructions, agent configuration, packaging and test
+code and build workflow, including portions, translations and adaptations.
+
+"Modifications" include changes to the Materials and any rules, prompts,
+configurations, instructions, extensions or orchestration specifically
+created to change, replace or extend how the Materials work, even when
+stored separately or applied at runtime. The Materials include these
+Modifications. Independent works merely used alongside them, general
+infrastructure, projects reviewed with them and outputs that neither
+reproduce nor adapt them remain outside the Materials. This exclusion
+does not permit using the Materials in breach of section 3.
+
+Steve Chambers and each contributing rights holder grant you, for the
+rights each owns or controls, a worldwide, non-exclusive, royalty-free
+licence for the duration of copyright to use, reproduce, adapt, display,
+perform and distribute the Materials, including commercially, subject to
+these conditions. By exercising these permissions you agree to these
+terms. If you do not agree, do not exercise these permissions. Nothing
+here restricts rights you have independently under applicable law.
+
+2. Internal use and professional work
+
+"You" means the individual or legal entity exercising these permissions.
+You may keep internal use and Modifications private. Employees and
+contractors acting solely for your operations, under your direction and
+bound to observe these terms, may work on your behalf. You are responsible
+for their use on your behalf. All other persons are outside users. A
+separate entity is an outside user even if it controls, is controlled by
+or is under common control with you (an affiliate), unless acting solely
+as a contractor as described above.
+
+You may use the Materials with internal AI assistants, experiment with
+models, build independent products and prepare your own advice for clients.
+Professional work is permitted where independent professional judgement
+provides the principal value. Adding human review or delivery to a
+Competing Offering does not bring it within this permission.
+
+3. Competing Offerings
+
+A "Competing Offering" is a product, service or feature for outside users
+that uses the Materials or was developed using them to substantially
+substitute for MeatClutch or to provide substantially similar playbook,
+code review, software design guidance or engineering instruction functions.
+Similarity alone does not bring independently developed work created
+without the Materials within this definition.
+
+Except as expressly permitted below, you may not directly or indirectly
+develop, improve, offer, operate, distribute, resell, white-label or
+knowingly facilitate a Competing Offering using the Materials. You may
+not arrange for others to do so on your behalf or circumvent these terms
+by dividing activities among affiliates, contractors or intermediaries.
+
+This covers free and paid offerings under any name, including downloads,
+self-hosted tools, plugins, agents, APIs and features of larger products.
+It applies to interactive, scheduled, batch, automated, asynchronous and
+human-mediated delivery, including a reporting service whose principal
+value comes from systematically reproducing MeatClutch functionality.
+It applies even if users never see the Materials, you use only the
+playbook, or you publish all your changes.
+
+You may not use the Materials, directly or indirectly, as prompts,
+retrieval content, training or evaluation data, or to generate synthetic
+data, train, fine-tune, distil, optimise or evaluate a model, agent or
+system for the purpose of developing, improving or operating a Competing
+Offering. You may not use results derived from the Materials in a
+Competing Offering even if they were first developed internally, the
+Materials were later removed or no original text remains.
+
+Community sharing is expressly permitted under sections 4 and 5. You may
+mirror the Materials and share free, clearly identified community forks,
+translations, patches and examples for others to study, adapt or run
+themselves. This exception does not cover operating a service, selling or
+white-labelling a substitute, bundling it with required paid access or
+using distribution to provide a competing feature of another product.
+
+For other permission, request a separate written licence from Steve
+Chambers through the project above. Only a written agreement covering
+the relevant rights and use overrides these restrictions, and only to
+the extent expressly stated. A request alone gives no permission.
+
+4. Attribution and downstream rights
+
+Keep this licence, its copyright, author and project notices and all
+other copyright and attribution notices with every copy. Describe and
+date changes and identify modified editions as unofficial. You may add
+your own credit. No rights to logos, trademarks or other branding are
+granted. Do not imply endorsement or misrepresent the origin of a copy.
+
+When distributing Materials to outside users, license the entire covered
+version, including your Modifications, under this licence alone. Each
+recipient receives these permissions directly from the relevant rights
+holders. Do not impose further restrictions on those permissions. For
+permitted external access, prominently link to the licence and notices
+in the interface, documentation or delivered report as appropriate.
+
+5. Public source
+
+If you distribute a modified version to any outside user or make its
+functionality available to an outside user, publish the complete source
+of that version under this licence by first distribution or access.
+This includes indirect and automated access. Delivering independent
+professional advice under section 2 alone does not trigger publication.
+
+Source means the preferred editable form, including Markdown, all
+Modifications and scripts needed to build and install the covered version.
+Exclude credentials, personal data, confidential client inputs and
+independent works. Provide usable placeholders for any required secrets.
+
+Provide a prominent source link with each distributed copy and wherever
+outside users access the functionality or receive its results. Keep the
+source publicly downloadable without charge or registration while you
+distribute or provide access and for at least one year after both end.
+For unmodified copies distributed in another format, include the exact
+source or a working link to it. Publication does not excuse section 3.
+
+6. Termination
+
+Your rights terminate automatically on breach. For a first, inadvertent
+failure solely under sections 4 or 5, termination occurs only if you
+fail to remedy it fully within 30 days of discovering it or receiving
+notice, whichever occurs first. No grace period applies to section 3.
+
+On termination, cease all activities relying on this licence. Obligations
+to provide notices and source for prior distributions and access survive,
+along with the limited permission needed to fulfil them. Termination
+does not affect compliant recipients' rights or accrued claims. Sections
+6 and 7 continue to apply.
+
+7. Liability and governing law
+
+To the fullest extent permitted by law, the Materials are provided as is,
+without warranties of quality, fitness for purpose or non-infringement.
+To that extent the licensors exclude liability arising from the Materials
+or their use. Nothing excludes or limits liability for death or personal
+injury caused by negligence, fraud, fraudulent misrepresentation or any
+liability that cannot lawfully be excluded or limited.
+
+The law of England and Wales governs this licence and related
+non-contractual obligations. The courts of England and Wales have
+non-exclusive jurisdiction. Mandatory legal protections, including
+applicable consumer rights, remain unaffected. If a provision is
+unenforceable, it is severed to the minimum extent necessary and the
+remaining provisions continue in effect.
