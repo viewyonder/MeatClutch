@@ -296,6 +296,16 @@ Supplying the writer from outside is **dependency injection**. The returned func
 
 A general storage interface with `find` and `save` looks reusable. Two requests could both read the last seat before either saves. A single `reserveSeatIfAvailable` operation can promise that checking and reserving happen together. Test two simultaneous requests for that last seat and require exactly one success. A good name alone gives no guarantee.
 
+### What can we codify?
+
+**Implement.** Put the consent requirement in the shared booking decision. Both routes then apply it on every request. Leave helper extraction and removal to a reviewer. An automatic rewrite could break a caller.
+
+**Enforce.** Add two cases to the project's test suite for an open event with a seat and a guardian exception. Both routes must refuse the 15-year-old with a guardian and no verified consent, then accept the same guest with verified consent. Check each answer against the policy. Both routes could agree and still be wrong. Run these cases locally and in CI. Drop the consent condition in a disposable copy and confirm the refusal test fails.
+
+**Detect.** A linter can flag a function that only forwards arguments. Treat the finding as a question for review.
+
+**Judge.** The maintainer decides whether the name saves readers work or protects existing callers. The booking tests should still pass if the maintainer moves the age check inline and preserves the behaviour.
+
 ### Why a checker cannot settle this
 
 The original study tried detecting functions that simply pass the same arguments on in order. Of four examples, it caught a redundant function and a useful compatibility function. It missed a function that reversed the arguments and C's wrapper that packed them into an object. That search can identify code to read. It cannot decide what to remove.
@@ -327,4 +337,4 @@ If you drop this rule, still ask who owns the decision, which callers must chang
 
 ---
 
-[MeatClutch](https://github.com/viewyonder/MeatClutch) · Viewyonder · Edition 0.1.0 · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) for guidance · [MIT](../LICENSES/MIT.txt) for code examples.
+[MeatClutch](https://github.com/viewyonder/MeatClutch) · Viewyonder · Edition 0.1.0 · [MeatClutch Source Available Licence 1.1](../LICENSES/MeatClutch-1.1.txt).

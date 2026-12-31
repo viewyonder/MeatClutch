@@ -20,6 +20,22 @@ class Downloads(unittest.TestCase):
         self.out = self.root / "first"
         package.build(self.out, "UNPUBLISHED")
 
+    def test_licence_in_every_download(self):
+        licence = (package.ROOT / "playbook/LICENSES/MeatClutch-1.1.txt").read_bytes()
+        terms = [{"license": {"name": "MeatClutch Source Available Licence 1.1"}}]
+        for kind, filename in package.FILES.items():
+            files = package.members(kind, (self.out / filename).read_bytes())
+            path = package.LICENCE if kind == "playbook" else package.PREFIX[kind] + "/LICENSE.txt"
+            self.assertEqual(files[path], licence)
+            if kind == "installer":
+                self.assertEqual(json.loads(files["package/package.json"])["license"],
+                                 "SEE LICENSE IN LICENSE.txt")
+            bom = json.loads((self.out / package.BOMS[kind]).read_bytes())
+            self.assertEqual(bom["metadata"]["component"]["licenses"], terms)
+            for entry in bom["components"]:
+                if entry["name"] != path:
+                    self.assertEqual(entry["licenses"], terms)
+
     def test_repeatable(self):
         second = self.root / "second"
         package.build(second, "UNPUBLISHED")

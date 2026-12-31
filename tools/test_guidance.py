@@ -93,6 +93,8 @@ class Guidance(unittest.TestCase):
 
     def test_offline_project_survives_skill_and_library_removal(self):
         self.setup_book()
+        self.assertEqual((self.book / "LICENSES/MeatClutch-1.1.txt").read_bytes(),
+                         (package.ROOT / package.LICENCE).read_bytes())
         original = self.active.read_bytes()
         edited = self.root / "edit.md"
         edited.write_bytes(original + b"\nKeep the pricing policy named.\n")

@@ -22,6 +22,10 @@ Use the helper shipped beside this SKILL.md. Resolve its absolute path from this
 - For comparison, `diff ID` compares the active project copy to its pinned original. `compare OLD NEW ID` compares two personal editions. Identify which is which. Do not send local data online.
 - Keep exploration read-only. On a request to change the agreement, use [the local guide](GUIDE.md) to show the preview, relevant effects and exact paths. Wait for approval of that change before using the returned receipt. Never initiate imports, adoption, updates or recovery on your own.
 
+## Codify repeatable behaviour
+
+At every depth, look for the project's existing implementation, lint rules, formatter settings, tests and CI configuration relevant to the question. Prefer those mechanisms. When advice would recur, suggest the smallest change that would make the agreed behaviour happen or catch a regression without an LLM. Distinguish a safe automatic fix, a reliable failure, a signal for review and the judgement left to the maintainer. Mention only the distinctions that matter here.
+
 ## Choose the depth
 
 Open the relevant Markdown. Use the person's requested depth, or start briefly.

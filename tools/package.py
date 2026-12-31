@@ -14,9 +14,10 @@ import zipfile
 from catalogue import VERSION, generated
 
 ROOT = Path(__file__).resolve().parents[1]
+LICENCE = "playbook/LICENSES/MeatClutch-1.1.txt"
 PLAYBOOK = (
     "playbook/README.md", "playbook/CHANGELOG.md", "playbook/LICENSE.md",
-    "playbook/LICENSES/CC-BY-4.0.txt", "playbook/LICENSES/MIT.txt",
+    LICENCE,
     "playbook/principles.json", "playbook/PRINCIPLES.md",
     *(p.relative_to(ROOT).as_posix() for p in sorted((ROOT / "playbook/rules").glob("*.md"))),
 )
@@ -28,7 +29,7 @@ PACKAGES = {"playbook": PLAYBOOK + ("playbook/QUESTIONS.md", "playbook/catalogue
             **{kind: paths + ("LICENSE.txt",) for kind, paths in CODE.items() if kind != "installer"}}
 NPM = {"package.json": "npm/package.json", "bin/meatclutch.cjs": "npm/meatclutch.cjs",
        "README.md": "npm/README.md", "scripts/release.py": "scripts/release.py",
-       "scripts/editions.py": "scripts/editions.py", "LICENSE.txt": "playbook/LICENSES/MIT.txt"}
+       "scripts/editions.py": "scripts/editions.py", "LICENSE.txt": LICENCE}
 INPUTS = sorted(set(PLAYBOOK + SKILL + CODE["mcp"]) | set(NPM.values()))
 
 
@@ -52,21 +53,18 @@ def read_sources():
             if path.is_symlink() or (not path.is_dir() and path.relative_to(ROOT).as_posix() not in sources):
                 raise ValueError(f"Unexpected package input {path.name}")
     sources.update(generated(ROOT))
-    sources["LICENSE.txt"] = sources["playbook/LICENSES/MIT.txt"]
+    sources["LICENSE.txt"] = sources[LICENCE]
     return sources
 
 
 def inventory(kind, archive, contents):
+    licences = [{"license": {"name": "MeatClutch Source Available Licence 1.1"}}]
     components = []
     for name, data in sorted(contents.items()):
         entry = {"type": "file", "name": name, "hashes": [
             {"alg": "SHA-256", "content": digest(data)}]}
         if "/LICENSES/" not in name and not name.endswith("/LICENSE.txt"):
-            if name.startswith("playbook/rules/"):
-                entry["licenses"] = [{"expression": "CC-BY-4.0 AND MIT"}]
-            else:
-                software = kind != "playbook"
-                entry["licenses"] = [{"license": {"id": "MIT" if software else "CC-BY-4.0"}}]
+            entry["licenses"] = licences
         components.append(entry)
     bom = {
         "bomFormat": "CycloneDX", "specVersion": "1.6", "version": 1,
@@ -74,7 +72,7 @@ def inventory(kind, archive, contents):
             "type": "application" if kind != "playbook" else "data",
             "name": f"meatclutch-{kind}", "version": VERSION,
             "supplier": {"name": "Viewyonder"},
-            "licenses": [{"expression": "MIT" if kind != "playbook" else "CC-BY-4.0 AND MIT"}],
+            "licenses": licences,
             "hashes": [{"alg": "SHA-256", "content": digest(archive.read_bytes())}],
         }},
         "components": components,

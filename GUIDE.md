@@ -1,5 +1,7 @@
 # Working with MeatClutch locally
 
+MeatClutch Source Available Licence 1.1 · See `LICENSE.txt` in this package. [Project source](https://github.com/viewyonder/MeatClutch)
+
 Verify official components before use as described in the release installation guide. Treat rehearsal outputs as unverified. Use Python 3.13 on macOS or Linux. No account is required. Unpack the manager ZIP in its own empty directory. The separate Codex skill ZIP contains the same helper. Neither contains rules.
 
 From the extracted folder containing this guide, set up a short command for the current shell. Choose a disposable project first.
