@@ -2,6 +2,27 @@
 
 Develop software with understanding. Read the [playbook](playbook/README.md) or browse [individual rules](playbook/rules). Explore 26 questions, the optional Codex skill, the static website and the [read-only MCP server](MCP.md). [Install and verify](INSTALL.md) a published edition or [report a security concern](SECURITY.md).
 
+## Two booking routes, one missing check
+
+A 15-year-old can attend a 16+ event with a guardian and verified consent. We deliberately removed the consent check from a copy of our [booking example](examples/booking/README.md). Both the website and the staff tool then accepted the guest without verified consent.
+
+<p align="center">
+  <img src="images/booking-tower.svg" width="640" alt="Booking tower diagram. Both routes share one age policy. Skipping consent breaks two tests. The dashed tower proposes restoring the check in that policy and rerunning the tests. MeatClutch is a read-only inspector.">
+</p>
+
+**[Tower prototype](ROADMAP.md#see-the-review-at-a-glance)** · This illustration previews v0.2.0. The current skill gives advice on request. It leaves the code and test runs to you.
+
+<details>
+<summary>What happened when we restored the check?</summary>
+
+We put <code>&amp;&amp; guest.consentVerified</code> back in [the shared age policy](examples/booking/booking.mjs). Both routes refused the booking without verified consent. All 14 tests passed, including the two that failed in the broken copy.
+
+[Reproduce both results locally](examples/booking/README.md)
+
+</details>
+
+**[Give feedback on the tower](https://github.com/viewyonder/MeatClutch/issues/new?title=Booking%20tower%20feedback)** · At first glance, what did you think MeatClutch had changed? What was unclear?
+
 ## Try the personal library and project tools
 
 Read [the local guide](GUIDE.md) for offline exploration, project selection, editing, disabling, recovery and updates. Use the standalone manager or the same helper in the separate skill. The current rehearsal targets macOS and Linux with Python 3.13 and OpenSSL 3 for the disposable signature test.
